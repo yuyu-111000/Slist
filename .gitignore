@@ -21,6 +21,7 @@ docs/ai/tmp
 /node_modules
 
 # IDEs and editors
+/.vs/
 /.idea
 android/.idea
 .project
