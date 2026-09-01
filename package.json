@@ -202,7 +202,7 @@
     "@ngx-formly/core": "^7.0.1",
     "@ngx-formly/material": "^7.0.1",
     "@ngx-translate/core": "^17.0.0",
-    "@ngx-translate/http-loader": "^17.0.0",
+    "@ngx-translate/http-loader": "^18.0.0",
     "@playwright/test": "^1.57.0",
     "@schematics/angular": "^21.0.0",
     "@types/electron": "^1.4.38",
