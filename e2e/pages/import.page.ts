@@ -1,0 +1,196 @@
+import { type Page, type Locator } from '@playwright/test';
+import { BasePage } from './base.page';
+import * as path from 'path';
+
+/**
+ * Page object for file import operations.
+ * Handles navigation to import settings and file import functionality.
+ */
+export class ImportPage extends BasePage {
+  /** Import from file button */
+  readonly importFromFileBtn: Locator;
+  /** Hidden file input element */
+  readonly fileInput: Locator;
+  /** Import from URL button */
+  readonly importFromUrlBtn: Locator;
+  /** Export backup button */
+  readonly exportBackupBtn: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    // The import button contains text "Import from file" and has file_download icon
+    this.importFromFileBtn = page.locator(
+      'file-imex button:has(mat-icon:has-text("file_download"))',
+    );
+    this.fileInput = page.locator('file-imex input[type="file"]');
+    this.importFromUrlBtn = page.locator(
+      'file-imex button:has(mat-icon:has-text("cloud_download"))',
+    );
+    this.exportBackupBtn = page.locator(
+      'file-imex button:has(mat-icon:has-text("file_upload"))',
+    );
+  }
+
+  /**
+   * Navigate to the import/export settings page.
+   */
+  async navigateToImportPage(): Promise<void> {
+    await this.page.goto('/#/config');
+    await this.page.waitForLoadState('networkidle');
+    // Wait for page content to fully render
+    await this.page.waitForTimeout(1000);
+
+    // Dismiss any tour/welcome dialogs that might be blocking interactions
+    // Look for Shepherd tour dialog or Material dialogs
+    const tourDialog = this.page.locator('[data-shepherd-step-id="Welcome"]');
+    if (await tourDialog.isVisible().catch(() => false)) {
+      // Close button is in the tour dialog
+      const closeBtn = tourDialog.locator(
+        '.shepherd-cancel-icon, button.shepherd-cancel-icon',
+      );
+      if (await closeBtn.isVisible().catch(() => false)) {
+        await closeBtn.click();
+        await this.page.waitForTimeout(300);
+      } else {
+        // Try pressing Escape to dismiss
+        await this.page.keyboard.press('Escape');
+        await this.page.waitForTimeout(300);
+      }
+    }
+
+    // The file-imex component is now in the "Sync & Backup" tab (5th tab, index 4)
+    // Step 1: Click on the "Sync & Backup" tab to navigate to it
+    const syncBackupTab = this.page.locator(
+      'mat-tab-header .mat-mdc-tab:has(mat-icon:has-text("cloud_sync"))',
+    );
+    await syncBackupTab.waitFor({ state: 'visible', timeout: 10000 });
+
+    // Ensure tab is scrolled into view and stable before clicking
+    await syncBackupTab.scrollIntoViewIfNeeded();
+    await this.page.waitForTimeout(200);
+
+    await syncBackupTab.click();
+
+    // Verify the tab became active by checking for aria-selected attribute
+    // Retry click if tab didn't become active
+    const maxTabRetries = 3;
+    for (let i = 0; i < maxTabRetries; i++) {
+      const isActive = await syncBackupTab
+        .getAttribute('aria-selected')
+        .then((val) => val === 'true')
+        .catch(() => false);
+
+      if (isActive) {
+        break;
+      }
+
+      if (i < maxTabRetries - 1) {
+        console.log(
+          `[ImportPage] Tab click didn't register, retrying (attempt ${i + 2})`,
+        );
+        await this.page.waitForTimeout(300);
+        await syncBackupTab.click();
+      }
+    }
+
+    // Wait for tab panel content to load
+    await this.page.waitForTimeout(500);
+
+    // Step 2: Within the tab, expand the "Import/Export" collapsible section
+    const importExportSection = this.page.locator(
+      'collapsible:has-text("Import/Export")',
+    );
+    await importExportSection.waitFor({ state: 'visible', timeout: 10000 });
+    await importExportSection.scrollIntoViewIfNeeded();
+    await this.page.waitForTimeout(300);
+
+    // Click on the collapsible header to expand it with retry logic
+    const collapsibleHeader = importExportSection.locator('.collapsible-header, .header');
+    await collapsibleHeader.click();
+
+    // Verify expansion by checking if import button becomes visible
+    // Retry if expansion failed
+    const maxExpandRetries = 3;
+    for (let i = 0; i < maxExpandRetries; i++) {
+      const isExpanded = await this.importFromFileBtn
+        .waitFor({ state: 'visible', timeout: 2000 })
+        .then(() => true)
+        .catch(() => false);
+
+      if (isExpanded) {
+        break;
+      }
+
+      if (i < maxExpandRetries - 1) {
+        console.log(
+          `[ImportPage] Collapsible expansion failed, retrying (attempt ${i + 2})`,
+        );
+        await this.page.waitForTimeout(300);
+        await collapsibleHeader.click();
+      }
+    }
+
+    // Now the file-imex component should be visible in the active tab
+    await this.importFromFileBtn.waitFor({ state: 'visible', timeout: 10000 });
+  }
+
+  /**
+   * Import a backup file using the file input.
+   * This triggers the native file dialog via Playwright's setInputFiles.
+   *
+   * @param filePath - Absolute path to the backup JSON file
+   */
+  async importBackupFile(filePath: string): Promise<void> {
+    // Set the file on the hidden input element
+    await this.fileInput.setInputFiles(filePath);
+
+    // Dispatch change event to ensure Angular detects the file change
+    // Use evaluate to dispatch directly as the input might be hidden/detached from view
+    try {
+      // Check if element is still attached before dispatching event
+      // If setInputFiles triggered the import immediately, the element might be gone
+      // We use elementHandle with a short timeout to avoid waiting 15s if it's gone
+      const handle = await this.fileInput.elementHandle({ timeout: 1000 });
+      if (handle) {
+        await handle.evaluate((node) => {
+          node.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      }
+    } catch (e) {
+      // Ignore timeout errors as they indicate the element was removed (import started)
+      const msg = (e as Error).message;
+      if (!msg.includes('Timeout')) {
+        console.log(
+          'Dispatch event failed (maybe import already started/element removed):',
+          msg,
+        );
+      }
+    }
+
+    // Wait for import to be processed
+    // The app navigates to TODAY tag after successful import via Angular router
+    // Poll for URL change since Angular uses hash-based routing
+    const startTime = Date.now();
+    const timeout = 30000;
+    while (Date.now() - startTime < timeout) {
+      const url = this.page.url();
+      if (url.includes('tag') && url.includes('TODAY')) {
+        break;
+      }
+      await this.page.waitForTimeout(500);
+    }
+
+    await this.page.waitForLoadState('networkidle');
+    await this.page.waitForTimeout(1000);
+  }
+
+  /**
+   * Get the path to a test fixture file.
+   *
+   * @param filename - Name of the fixture file in e2e/fixtures/
+   * @returns Absolute path to the fixture file
+   */
+  static getFixturePath(filename: string): string {
+    return path.resolve(__dirname, '..', 'fixtures', filename);
+  }
+}
