@@ -288,7 +288,7 @@
   "optionalDependencies": {
     "@lmdb/lmdb-darwin-x64": "^3.2.0",
     "@lmdb/lmdb-linux-x64": "^3.4.3",
-    "@lmdb/lmdb-win32-x64": "^3.2.0",
+    "@lmdb/lmdb-win32-x64": "^3.5.6",
     "@rollup/rollup-darwin-x64": "4.53.3",
     "@rollup/rollup-linux-x64-gnu": "4.57.1",
     "@rollup/rollup-win32-x64-msvc": "4.52.3"
