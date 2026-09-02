@@ -1,0 +1,16 @@
+{
+  "id": "IMPL-7",
+  "title": "Compatibility, migration, and verification",
+  "description": "Align terminology, translations, feature defaults, tests, and migration behavior with the simplified IA and remove duplicate affordances only after verification passes.",
+  "depends_on": ["IMPL-2", "IMPL-3", "IMPL-4", "IMPL-5", "IMPL-6"],
+  "convergence": [
+    "Legacy route compatibility is covered by tests.",
+    "Settings and backup persistence remain stable for migrated users.",
+    "Translations, shortcut labels, and help text match the new IA."
+  ],
+  "meta": {
+    "type": "verification",
+    "agent": "compatibility",
+    "modules": ["routing", "persistence", "i18n", "tests"]
+  }
+}

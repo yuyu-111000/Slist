@@ -1,0 +1,42 @@
+{
+  "risk_level": "high",
+  "principle": "先收敛入口和呈现层，不在首轮删除功能、数据模型或持久化键。",
+  "decisions": [
+    {
+      "area": "routing",
+      "risk": "旧书签、快捷键和深链接失效",
+      "resolution": "新增 /plan 与 /review 聚合路由；旧路由至少保留一个发布周期，并通过别名、重定向或嵌入子视图继续可达。"
+    },
+    {
+      "area": "desktop-mobile-navigation",
+      "risk": "桌面侧栏与移动底栏的信息架构继续分叉",
+      "resolution": "抽取共享的四个一级目的地定义：Today、Plan、Projects、Review；Search、Help、Settings 等工具入口由各端单独呈现。"
+    },
+    {
+      "area": "persistence-and-feature-flags",
+      "risk": "隐藏功能时误删配置、备份字段或本地存储键",
+      "resolution": "首轮只改变默认可见性和分组，不删除 appFeatures、默认配置、迁移逻辑或 storage keys。"
+    },
+    {
+      "area": "onboarding",
+      "risk": "导航 DOM 调整使 Shepherd 引导选择器失效",
+      "resolution": "先引入稳定的 data-tour-id，再重写为短引导；深层功能保留按需帮助。"
+    },
+    {
+      "area": "settings",
+      "risk": "减少分类时破坏动态同步、插件和提供商配置",
+      "resolution": "只重组展示层，继续复用现有 Formly 配置与动态 section 生成逻辑。"
+    },
+    {
+      "area": "review-context",
+      "risk": "Worklog、历史和统计具有不同的项目/标签上下文",
+      "resolution": "Review 先作为聚合外壳并保留原组件的数据流；上下文作为明确的路由或查询参数传递。"
+    }
+  ],
+  "non_goals": [
+    "首轮不重写任务、计划或统计的数据模型",
+    "首轮不移除旧路由和持久化键",
+    "首轮不删除 Boards、Habits、Tags、插件或同步能力",
+    "不改变纯离线优先的产品约束"
+  ]
+}

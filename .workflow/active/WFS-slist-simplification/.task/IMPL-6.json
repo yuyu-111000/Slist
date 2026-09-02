@@ -1,0 +1,16 @@
+{
+  "id": "IMPL-6",
+  "title": "Settings, Help, and onboarding simplification",
+  "description": "Reduce settings complexity by regrouping the current tab model, move tertiary actions behind More or Advanced, and shorten first-run onboarding while preserving deeper help tours.",
+  "depends_on": ["IMPL-1"],
+  "convergence": [
+    "Settings categories are fewer and easier to scan.",
+    "Help and Search are secondary surfaces on mobile.",
+    "The first-run tour is short and does not depend on removed controls."
+  ],
+  "meta": {
+    "type": "feature",
+    "agent": "settings-onboarding",
+    "modules": ["settings", "help", "onboarding", "mobile-shell"]
+  }
+}

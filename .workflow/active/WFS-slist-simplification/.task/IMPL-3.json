@@ -1,0 +1,16 @@
+{
+  "id": "IMPL-3",
+  "title": "Review surface consolidation",
+  "description": "Build a Review shell that groups Worklog, Quick History, Daily Summary, and Metrics under a single destination with context-aware sub-navigation.",
+  "depends_on": ["IMPL-1"],
+  "convergence": [
+    "Review replaces multiple primary analytics/history entry points.",
+    "Project, tag, and Today contexts still expose the right review content.",
+    "Existing scoped pages remain accessible during migration."
+  ],
+  "meta": {
+    "type": "feature",
+    "agent": "review-surface",
+    "modules": ["worklog", "history", "metrics", "routing"]
+  }
+}

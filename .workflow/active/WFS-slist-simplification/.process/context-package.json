@@ -1,0 +1,351 @@
+{
+  "metadata": {
+    "session_id": "WFS-slist-simplification",
+    "task_description": "Simplify Slist product structure and mobile experience while preserving advanced capabilities",
+    "timestamp": "2026-09-02T10:10:00+08:00",
+    "keywords": [
+      "navigation",
+      "mobile",
+      "planner",
+      "schedule",
+      "review",
+      "settings",
+      "onboarding",
+      "progressive disclosure"
+    ]
+  },
+  "critical_files": [
+    {
+      "path": "src/app/app.routes.ts",
+      "module": "routing",
+      "reason": "Defines current top-level entry points for config, search, scheduled-list, planner, schedule, boards, habits, and context subpages."
+    },
+    {
+      "path": "src/app/app.guard.ts",
+      "module": "routing",
+      "reason": "Maps /active/* aliases to project/tag scoped pages and controls the default start page fallback."
+    },
+    {
+      "path": "src/app/core-ui/magic-side-nav/magic-nav-config.service.ts",
+      "module": "navigation",
+      "reason": "Builds the desktop/mobile drawer structure, mixes work contexts, top-level routes, tree sections, Help, and Settings, and persists expand state."
+    },
+    {
+      "path": "src/app/core-ui/mobile-bottom-nav/mobile-bottom-nav.component.ts",
+      "module": "mobile-shell",
+      "reason": "Owns mobile bottom nav actions, side-panel menu trigger, quick add button, and project backlog-aware sizing."
+    },
+    {
+      "path": "src/app/core-ui/mobile-bottom-nav/mobile-bottom-nav.component.html",
+      "module": "mobile-shell",
+      "reason": "Shows the current mobile IA mismatch: Today and Planner are page tabs, but Panels and Menu are action buckets in the same nav bar."
+    },
+    {
+      "path": "src/app/core-ui/work-context-menu/work-context-menu.component.html",
+      "module": "context-navigation",
+      "reason": "Already exposes quick-history, worklog, metrics, share, and settings as scoped secondary destinations."
+    },
+    {
+      "path": "src/app/pages/config-page/config-page.component.html",
+      "module": "settings",
+      "reason": "Defines the current six-tab settings IA: General, Tasks, Time & Tracking, Productivity, Plugins, Sync & Backup."
+    },
+    {
+      "path": "src/app/pages/config-page/config-page.component.ts",
+      "module": "settings",
+      "reason": "Builds dynamic sync settings, reads tab query params, and contains compatibility-sensitive save flows."
+    },
+    {
+      "path": "src/app/features/config/global-config-form-config.const.ts",
+      "module": "settings",
+      "reason": "Composes tab groups from section configs and is the cleanest seam for an IA simplification pass."
+    },
+    {
+      "path": "src/app/features/config/form-cfgs/app-features-form.const.ts",
+      "module": "feature-flags",
+      "reason": "Lists user-visible feature toggles for Planner, Schedule, Boards, Habits, Search, side panels, and other advanced surfaces."
+    },
+    {
+      "path": "src/app/features/config/default-global-config.const.ts",
+      "module": "persistence",
+      "reason": "Sets default feature visibility, shortcut labels, sync defaults, and default start behavior for every new or migrated client."
+    },
+    {
+      "path": "src/app/features/tasks/add-task-bar/add-task-bar.component.ts",
+      "module": "task-creation",
+      "reason": "Owns default project/date behavior, parser integration, search mode, backlog mode, and planner integration for quick add."
+    },
+    {
+      "path": "src/app/features/tasks/add-task-bar/add-task-bar-actions/add-task-bar-actions.component.html",
+      "module": "task-creation",
+      "reason": "Defines the current second-row progressive controls for project, due date, tags, and estimate."
+    },
+    {
+      "path": "src/app/pages/scheduled-list-page/scheduled-list-page.component.html",
+      "module": "planning",
+      "reason": "Represents the current All Planned page split into repeated tasks, timed tasks, and day-only tasks."
+    },
+    {
+      "path": "src/app/features/shepherd/shepherd-steps.const.ts",
+      "module": "onboarding",
+      "reason": "Contains the current multi-step welcome and feature tours, including hard-coded text and DOM selector targets."
+    },
+    {
+      "path": "src/app/core/persistence/storage-keys.const.ts",
+      "module": "persistence",
+      "reason": "Defines localStorage keys for skip-tour and nav expansion state that must survive simplification."
+    }
+  ],
+  "patterns": [
+    {
+      "name": "Computed nav composition",
+      "module": "navigation",
+      "evidence": [
+        "src/app/core-ui/magic-side-nav/magic-nav-config.service.ts",
+        "src/app/features/config/default-global-config.const.ts",
+        "src/app/features/config/form-cfgs/app-features-form.const.ts"
+      ],
+      "description": "Primary navigation is assembled from signals and feature flags rather than from a static route list. Simplification should change the composition layer first and delay destructive route removal."
+    },
+    {
+      "name": "Route aliasing through active work context",
+      "module": "routing",
+      "evidence": [
+        "src/app/app.routes.ts",
+        "src/app/app.guard.ts",
+        "src/app/core-ui/work-context-menu/work-context-menu.component.html"
+      ],
+      "description": "The app already maps generic /active/* pages to scoped project/tag pages. This favors adding new aggregate aliases such as Plan or Review before removing old pages."
+    },
+    {
+      "name": "Settings assembled from section config arrays",
+      "module": "settings",
+      "evidence": [
+        "src/app/pages/config-page/config-page.component.html",
+        "src/app/features/config/global-config-form-config.const.ts",
+        "src/app/pages/config-page/config-page.component.ts"
+      ],
+      "description": "Settings IA is configuration-driven. Re-grouping tabs and sections can be implemented without rewriting every form, but sync flows and dynamic plugin shortcuts must remain attached."
+    },
+    {
+      "name": "Progressive task creation via parser plus action strip",
+      "module": "task-creation",
+      "evidence": [
+        "src/app/features/tasks/add-task-bar/add-task-bar.component.ts",
+        "src/app/features/tasks/add-task-bar/add-task-bar.component.html",
+        "src/app/features/tasks/add-task-bar/add-task-bar-actions/add-task-bar-actions.component.html"
+      ],
+      "description": "Quick add already separates the free-text parser from explicit project/date/tag/estimate controls. A simpler default can be achieved by reducing visible controls while preserving parser power."
+    },
+    {
+      "name": "Tour and discoverability coupled to DOM selectors",
+      "module": "onboarding",
+      "evidence": [
+        "src/app/features/shepherd/shepherd-steps.const.ts",
+        "src/app/core-ui/magic-side-nav/magic-nav-config.service.ts",
+        "src/app/features/tasks/task/task.component.html"
+      ],
+      "description": "Welcome and feature tours reference exact buttons and CSS classes. Navigation or task detail simplification will break onboarding unless the tour graph is redesigned in the same workstream."
+    },
+    {
+      "name": "Compatibility preserved through defaults and migrations",
+      "module": "persistence",
+      "evidence": [
+        "src/app/features/config/default-global-config.const.ts",
+        "src/app/op-log/backup/migrate-legacy-backup.ts",
+        "src/app/features/config/store/global-config.reducer.ts"
+      ],
+      "description": "The app favors additive compatibility layers. Feature removals should first become hidden or redirected states, then migrate persisted config once telemetry or manual verification is complete."
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "src/app/core-ui/magic-side-nav/magic-nav-config.service.ts",
+      "to": "src/app/features/config/global-config.service.ts",
+      "module": "navigation",
+      "type": "internal",
+      "usage": "Reads appFeatures to decide which top-level destinations are visible."
+    },
+    {
+      "from": "src/app/core-ui/magic-side-nav/magic-nav-config.service.ts",
+      "to": "src/app/features/menu-tree/menu-tree.service.ts",
+      "module": "navigation",
+      "type": "internal",
+      "usage": "Builds project and tag trees and persists organization state."
+    },
+    {
+      "from": "src/app/core-ui/mobile-bottom-nav/mobile-bottom-nav.component.ts",
+      "to": "src/app/core-ui/layout/layout.service.ts",
+      "module": "mobile-shell",
+      "type": "internal",
+      "usage": "Opens quick add and panel surfaces from mobile navigation."
+    },
+    {
+      "from": "src/app/pages/config-page/config-page.component.ts",
+      "to": "src/app/imex/sync/sync-config.service.ts",
+      "module": "settings",
+      "type": "internal",
+      "usage": "Builds the sync form and persists provider-specific values."
+    },
+    {
+      "from": "src/app/features/tasks/add-task-bar/add-task-bar.component.ts",
+      "to": "src/app/features/tasks/add-task-bar/add-task-bar-state.service.ts",
+      "module": "task-creation",
+      "type": "internal",
+      "usage": "Maintains quick-add UI state independently of the task list page."
+    },
+    {
+      "from": "src/app/features/tasks/add-task-bar/add-task-bar.component.ts",
+      "to": "src/app/features/tasks/add-task-bar/add-task-bar-parser.service.ts",
+      "module": "task-creation",
+      "type": "internal",
+      "usage": "Transforms short syntax into explicit project, tag, estimate, and schedule values."
+    },
+    {
+      "from": "src/app/features/tasks/add-task-bar/add-task-bar.component.ts",
+      "to": "src/app/features/planner/store/planner.actions.ts",
+      "module": "task-creation",
+      "type": "internal",
+      "usage": "Plans tasks directly into a selected day when quick-add is used from planning contexts."
+    },
+    {
+      "from": "src/app/pages/scheduled-list-page/scheduled-list-page.component.ts",
+      "to": "src/app/features/tasks/store/task.selectors.ts",
+      "module": "planning",
+      "type": "internal",
+      "usage": "Collects timed and date-only scheduled tasks for the All Planned page."
+    },
+    {
+      "from": "src/app/pages/scheduled-list-page/scheduled-list-page.component.ts",
+      "to": "src/app/features/task-repeat-cfg/store/task-repeat-cfg.selectors.ts",
+      "module": "planning",
+      "type": "internal",
+      "usage": "Surfaces repeated task projections alongside scheduled tasks."
+    },
+    {
+      "from": "src/app/features/shepherd/shepherd-steps.const.ts",
+      "to": "@angular/router",
+      "module": "onboarding",
+      "type": "external",
+      "usage": "Moves the tour between routes such as Today, Integrations, and Sync."
+    },
+    {
+      "from": "src/app/features/shepherd/shepherd-steps.const.ts",
+      "to": "shepherd.js",
+      "module": "onboarding",
+      "type": "external",
+      "usage": "Defines the current onboarding graph and step behavior."
+    },
+    {
+      "from": "src/app/pages/config-page/config-page.component.html",
+      "to": "@ngx-formly/core",
+      "module": "settings",
+      "type": "external",
+      "usage": "Renders most settings sections through config metadata instead of bespoke templates."
+    },
+    {
+      "from": "src/app/app.routes.ts",
+      "to": "@angular/router",
+      "module": "routing",
+      "type": "external",
+      "usage": "Top-level page structure relies on route-based composition and lazy-loaded standalone components."
+    },
+    {
+      "from": "src/app/core-ui/magic-side-nav/magic-nav-config.service.ts",
+      "to": "@ngrx/store",
+      "module": "navigation",
+      "type": "external",
+      "usage": "Reads project visibility and dispatches visibility toggles."
+    }
+  ],
+  "integration_points": [
+    {
+      "module": "routing",
+      "location": "src/app/app.routes.ts",
+      "reason": "Any new Plan or Review surface needs top-level routes plus legacy redirects from planner, schedule, scheduled-list, worklog, quick-history, and metrics."
+    },
+    {
+      "module": "navigation",
+      "location": "src/app/core-ui/magic-side-nav/magic-nav-config.service.ts",
+      "reason": "Desktop drawer is the authoritative source for page ordering, labels, feature visibility, Help, and Settings placement."
+    },
+    {
+      "module": "mobile-shell",
+      "location": "src/app/core-ui/mobile-bottom-nav/mobile-bottom-nav.component.html",
+      "reason": "Mobile simplification must separate navigation destinations from utility actions and keep quick add highly reachable."
+    },
+    {
+      "module": "context-navigation",
+      "location": "src/app/core-ui/work-context-menu/work-context-menu.component.html",
+      "reason": "Project/tag menus already cluster Review-like pages and can be repurposed as scoped secondary navigation."
+    },
+    {
+      "module": "settings",
+      "location": "src/app/features/config/global-config-form-config.const.ts",
+      "reason": "The settings tab model is the narrowest seam for regrouping General, Tasks, Tracking, Sync, and Advanced concepts."
+    },
+    {
+      "module": "task-creation",
+      "location": "src/app/features/tasks/add-task-bar/add-task-bar.component.html",
+      "reason": "Quick-add simplification is mostly a presentation decision; parser and planner hooks can stay intact if buttons are regrouped."
+    },
+    {
+      "module": "onboarding",
+      "location": "src/app/features/shepherd/shepherd-steps.const.ts",
+      "reason": "Tour copy and step sequencing must be updated together with nav and task-detail changes to avoid dead selectors."
+    },
+    {
+      "module": "persistence",
+      "location": "src/app/features/config/default-global-config.const.ts",
+      "reason": "Default feature visibility and shortcut naming must align with the new IA for fresh installs and migrated users."
+    },
+    {
+      "module": "translations",
+      "location": "src/assets/i18n/en.json",
+      "reason": "Route and IA terminology is user-facing across menu labels, settings text, tours, and keyboard shortcut descriptions."
+    }
+  ],
+  "conflict_risk": "high",
+  "conflict_areas": [
+    {
+      "area": "Route and deep-link compatibility",
+      "severity": "high",
+      "reason": "Planner, Schedule, Scheduled List, Worklog, Quick History, and Metrics are currently distinct routes used by menus, shortcuts, and tours."
+    },
+    {
+      "area": "Desktop and mobile navigation divergence",
+      "severity": "high",
+      "reason": "The side nav and mobile bottom nav are implemented separately and do not currently share one simplified information model."
+    },
+    {
+      "area": "Persisted feature toggles and defaults",
+      "severity": "high",
+      "reason": "appFeatures, defaultStartPage, keyboard labels, and localStorage keys all encode current IA assumptions."
+    },
+    {
+      "area": "Onboarding selector breakage",
+      "severity": "medium",
+      "reason": "Shepherd steps target specific buttons and text that will move or disappear."
+    },
+    {
+      "area": "Settings surface area",
+      "severity": "medium",
+      "reason": "Config tabs are largely metadata-driven, but sync, plugin shortcuts, and backup flows are built dynamically in the page component."
+    },
+    {
+      "area": "Review aggregation scope",
+      "severity": "medium",
+      "reason": "Worklog, Quick History, Daily Summary, and Metrics do not currently share one shell component and have different context constraints."
+    }
+  ],
+  "constraints": [
+    "Preserve offline-first and local-first behavior as the default product story.",
+    "Prefer hiding, regrouping, or redirecting advanced capabilities before deleting data models or feature flags.",
+    "Keep quick add highly accessible on mobile even if navigation is reduced to four primary destinations.",
+    "Do not break existing project/tag scoped pages until replacement routes and redirects exist.",
+    "Maintain compatibility for appFeatures defaults, backup migration, and localStorage state during the first simplification pass.",
+    "Boards and Habits may become secondary surfaces, but they must remain reachable behind Projects, Review, or More.",
+    "If terminology changes from Planner or Schedule to Plan, update keyboard labels, help text, and tour copy in the same release.",
+    "Settings simplification should preserve provider-specific sync flows and advanced plugin access rather than removing them."
+  ]
+}

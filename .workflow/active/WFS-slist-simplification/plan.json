@@ -1,0 +1,54 @@
+{
+  "session_id": "WFS-slist-simplification",
+  "task_description": "Simplify Slist product structure and mobile experience while preserving advanced capabilities",
+  "context_package_path": ".workflow/active/WFS-slist-simplification/.process/context-package.json",
+  "complexity": "high",
+  "recommended_execution": {
+    "mode": "phased-parallel",
+    "phases": [
+      {
+        "name": "foundation",
+        "tasks": ["IMPL-1"]
+      },
+      {
+        "name": "surface-consolidation",
+        "tasks": ["IMPL-2", "IMPL-3", "IMPL-4", "IMPL-5", "IMPL-6"]
+      },
+      {
+        "name": "compatibility-verification",
+        "tasks": ["IMPL-7"]
+      }
+    ]
+  },
+  "task_ids": [
+    "IMPL-1",
+    "IMPL-2",
+    "IMPL-3",
+    "IMPL-4",
+    "IMPL-5",
+    "IMPL-6",
+    "IMPL-7"
+  ],
+  "shared_context": {
+    "primary_navigation": ["Today", "Plan", "Projects", "Review"],
+    "principles": [
+      "offline-first",
+      "local-first",
+      "progressive-disclosure",
+      "compatibility-before-removal"
+    ],
+    "legacy_routes_to_preserve_initially": [
+      "/planner",
+      "/schedule",
+      "/scheduled-list",
+      "/boards",
+      "/habits",
+      "/project/:id/worklog",
+      "/project/:id/quick-history",
+      "/project/:id/metrics",
+      "/tag/:id/worklog",
+      "/tag/:id/quick-history",
+      "/tag/:id/metrics"
+    ]
+  }
+}

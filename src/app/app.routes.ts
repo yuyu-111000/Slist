@@ -11,6 +11,34 @@ import {
 import { TagTaskPageComponent } from './pages/tag-task-page/tag-task-page.component';
 
 export const APP_ROUTES: Routes = [
+  // Primary Navigation Routes
+  {
+    path: 'plan',
+    loadComponent: () =>
+      import('./pages/plan-page/plan-page.component').then((m) => m.PlanPageComponent),
+    data: { page: 'plan' },
+    canActivate: [FocusOverlayOpenGuard],
+  },
+  {
+    path: 'review',
+    loadComponent: () =>
+      import('./pages/review-page/review-page.component').then(
+        (m) => m.ReviewPageComponent,
+      ),
+    data: { page: 'review' },
+    canActivate: [FocusOverlayOpenGuard],
+  },
+  {
+    path: 'projects',
+    loadComponent: () =>
+      import('./pages/projects-page/projects-page.component').then(
+        (m) => m.ProjectsPageComponent,
+      ),
+    data: { page: 'projects' },
+    canActivate: [FocusOverlayOpenGuard],
+  },
+
+  // Legacy Routes (kept for backward compatibility)
   {
     path: 'config',
     loadComponent: () =>

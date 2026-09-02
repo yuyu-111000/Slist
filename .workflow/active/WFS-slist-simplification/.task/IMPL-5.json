@@ -1,0 +1,16 @@
+{
+  "id": "IMPL-5",
+  "title": "Task creation and detail simplification",
+  "description": "Reduce visible quick-add and task-detail complexity while preserving parser syntax, scheduling, backlog behavior, and advanced edit capabilities behind explicit expansion.",
+  "depends_on": ["IMPL-1"],
+  "convergence": [
+    "Quick add defaults to title, date, and project.",
+    "Advanced task metadata remains available behind one additional action.",
+    "Task detail first view matches the simplified daily workflow."
+  ],
+  "meta": {
+    "type": "feature",
+    "agent": "task-flow",
+    "modules": ["task-creation", "task-detail", "planner"]
+  }
+}

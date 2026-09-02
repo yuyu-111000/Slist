@@ -1,0 +1,16 @@
+{
+  "id": "IMPL-4",
+  "title": "Projects-first secondary features",
+  "description": "Demote Boards, Habits, and tag hierarchy from the primary shell, making projects the main organizational entry while keeping advanced surfaces reachable.",
+  "depends_on": ["IMPL-1"],
+  "convergence": [
+    "Boards are no longer a global primary destination.",
+    "Habits are secondary instead of top-level.",
+    "Tags default to filtering support rather than a competing navigation tree."
+  ],
+  "meta": {
+    "type": "feature",
+    "agent": "information-architecture",
+    "modules": ["navigation", "boards", "habits", "tagging"]
+  }
+}

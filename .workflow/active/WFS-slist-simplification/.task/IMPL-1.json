@@ -1,0 +1,16 @@
+{
+  "id": "IMPL-1",
+  "title": "Shell and route foundation",
+  "description": "Introduce a single simplified information model for desktop and mobile navigation, add new aggregate destinations, and preserve existing deep links through aliases or redirects.",
+  "depends_on": [],
+  "convergence": [
+    "Desktop drawer and mobile bottom nav are driven by the same primary IA.",
+    "New Plan and Review destinations exist without removing legacy routes.",
+    "Old bookmarks and shortcuts continue to resolve."
+  ],
+  "meta": {
+    "type": "foundation",
+    "agent": "frontend-shell",
+    "modules": ["routing", "navigation", "mobile-shell"]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "IMPL-2",
+  "title": "Plan surface consolidation",
+  "description": "Merge Planner, Schedule, and All Planned into a single Plan experience with internal view modes while reusing current planner, schedule, and scheduled-list data flows.",
+  "depends_on": ["IMPL-1"],
+  "convergence": [
+    "Plan is a primary destination.",
+    "Planner, schedule, and planned-list views are reachable inside Plan.",
+    "No planning data model rewrite is required for the first pass."
+  ],
+  "meta": {
+    "type": "feature",
+    "agent": "planning-surface",
+    "modules": ["planning", "routing", "navigation"]
+  }
+}

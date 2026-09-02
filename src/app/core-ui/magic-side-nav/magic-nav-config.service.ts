@@ -136,7 +136,13 @@ export class MagicNavConfigService {
 
       // Separator
 
-      // Main Routes
+      // Primary Navigation (Today/Plan/Projects/Review)
+      ...this._buildPrimaryNavItems(),
+
+      // Legacy Routes (hidden by default, accessible via old URLs)
+      ...this._buildLegacyRouteItems(),
+
+      // Main Routes (Boards/Habits - kept as secondary)
       ...this._buildMainRoutesItems(),
 
       // Plugin entries
@@ -387,6 +393,52 @@ export class MagicNavConfigService {
         defaultIcon: 'inbox',
       });
     }
+
+    return items;
+  }
+
+  private _buildPrimaryNavItems(): NavItem[] {
+    const items: NavItem[] = [];
+
+    // Today - always shown as work context, but we add it here for consistency
+    // Note: Today is already shown as main work context item
+
+    // Plan - replaces Planner/Schedule/All Planned
+    items.push({
+      type: 'route',
+      id: 'plan',
+      label: T.MH.PLAN,
+      icon: 'edit_calendar',
+      route: '/plan',
+    });
+
+    // Projects - always shown
+    items.push({
+      type: 'route',
+      id: 'projects-nav',
+      label: T.MH.PROJECTS,
+      icon: 'folder',
+      route: '/projects',
+    });
+
+    // Review - replaces Worklog/History/Summary/Metrics
+    items.push({
+      type: 'route',
+      id: 'review',
+      label: T.MH.REVIEW,
+      icon: 'analytics',
+      route: '/review',
+    });
+
+    return items;
+  }
+
+  private _buildLegacyRouteItems(): NavItem[] {
+    const items: NavItem[] = [];
+
+    // These routes are kept for backward compatibility
+    // They redirect to the new primary nav entries
+    // Hidden by default but accessible via old URLs
 
     return items;
   }
