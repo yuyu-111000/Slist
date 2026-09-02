@@ -34,7 +34,11 @@ import { KeyboardConfig } from '../../../features/config/keyboard-config.model';
     TranslatePipe,
   ],
   template: `
-    @if (activeWorkContextTypeAndId()) {
+    @if (globalSectionTitle()) {
+      <div class="page-title global-section-title">
+        {{ globalSectionTitle() }}
+      </div>
+    } @else if (activeWorkContextTypeAndId()) {
       <div
         [matTooltip]="T.MH.GO_TO_TASK_LIST | translate"
         class="page-title"
@@ -182,6 +186,13 @@ export class PageTitleComponent {
     this._workContextService.activeWorkContextTypeAndId$,
   );
 
+  private readonly _globalSectionTitle$ = this._router.events.pipe(
+    filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+    map((event) => this._getGlobalSectionTitle(event.urlAfterRedirects)),
+    startWith(this._getGlobalSectionTitle(this._router.url)),
+  );
+  globalSectionTitle = toSignal(this._globalSectionTitle$, { initialValue: null });
+
   // Route detection observables
   private _isScheduleSection$ = this._router.events.pipe(
     filter((event): event is NavigationEnd => event instanceof NavigationEnd),
@@ -242,5 +253,18 @@ export class PageTitleComponent {
 
   get kb(): KeyboardConfig {
     return (this._configService.cfg()?.keyboard as KeyboardConfig) || {};
+  }
+
+  private _getGlobalSectionTitle(url: string): string | null {
+    if (/\/plan(?:[/?]|$)/.test(url)) {
+      return this._translateService.instant(T.MH.PLAN);
+    }
+    if (/\/projects(?:[/?]|$)/.test(url)) {
+      return this._translateService.instant(T.MH.PROJECTS);
+    }
+    if (/\/review(?:[/?]|$)/.test(url)) {
+      return this._translateService.instant(T.MH.REVIEW);
+    }
+    return null;
   }
 }

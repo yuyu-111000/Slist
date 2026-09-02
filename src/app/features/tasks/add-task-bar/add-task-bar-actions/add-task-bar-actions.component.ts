@@ -72,6 +72,7 @@ export class AddTaskBarActionsComponent {
   isProjectMenuOpen = signal<boolean>(false);
   isTagsMenuOpen = signal<boolean>(false);
   isEstimateMenuOpen = signal<boolean>(false);
+  isAdvancedVisible = signal(false);
 
   // State from service
   state = computed(() => this.stateService.state());

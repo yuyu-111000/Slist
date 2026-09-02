@@ -1,14 +1,17 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { MatListModule } from '@angular/material/list';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
 
 import { selectUnarchivedVisibleProjects } from '../../features/project/store/project.selectors';
+import { DialogCreateProjectComponent } from '../../features/project/dialogs/create-project/dialog-create-project.component';
+import { T } from '../../t.const';
 
 @Component({
   selector: 'projects-page',
@@ -24,15 +27,23 @@ import { selectUnarchivedVisibleProjects } from '../../features/project/store/pr
   template: `
     <div class="projects-page">
       <div class="projects-header">
-        <h2>Projects</h2>
-        <button mat-icon-button>
+        <h2>{{ T.MH.PROJECTS | translate }}</h2>
+        <button
+          mat-icon-button
+          type="button"
+          (click)="createProject()"
+          [attr.aria-label]="T.MH.CREATE_PROJECT | translate"
+        >
           <mat-icon>add</mat-icon>
         </button>
       </div>
 
       <mat-list>
         @for (project of projects(); track project.id) {
-          <a mat-list-item [routerLink]="['/project', project.id, 'tasks']">
+          <a
+            mat-list-item
+            [routerLink]="['/project', project.id, 'tasks']"
+          >
             <mat-icon matListItemIcon>{{ project.icon || 'folder' }}</mat-icon>
             <span matListItemTitle>{{ project.title }}</span>
           </a>
@@ -42,7 +53,7 @@ import { selectUnarchivedVisibleProjects } from '../../features/project/store/pr
       @if (projects().length === 0) {
         <div class="empty-state">
           <mat-icon>folder_open</mat-icon>
-          <p>No projects yet. Create one to get started.</p>
+          <p>{{ T.MH.NO_PROJECT_INFO | translate }}</p>
         </div>
       }
     </div>
@@ -77,8 +88,23 @@ import { selectUnarchivedVisibleProjects } from '../../features/project/store/pr
 })
 export class ProjectsPageComponent {
   private readonly _store = inject(Store);
+  private readonly _dialog = inject(MatDialog);
+  private readonly _router = inject(Router);
+
+  readonly T = T;
 
   readonly projects = toSignal(this._store.select(selectUnarchivedVisibleProjects), {
     initialValue: [],
   });
+
+  createProject(): void {
+    this._dialog
+      .open(DialogCreateProjectComponent, { restoreFocus: true })
+      .afterClosed()
+      .subscribe((projectId: string | undefined) => {
+        if (projectId) {
+          void this._router.navigate(['/project', projectId, 'tasks']);
+        }
+      });
+  }
 }

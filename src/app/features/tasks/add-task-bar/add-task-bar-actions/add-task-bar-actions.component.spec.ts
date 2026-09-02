@@ -983,4 +983,17 @@ describe('AddTaskBarActionsComponent', () => {
       expect(mockStateService.updateDate).toHaveBeenCalledWith('2025-01-01', '00:00');
     });
   });
+
+  describe('advanced action disclosure', () => {
+    it('hides advanced actions by default', () => {
+      expect(component.isAdvancedVisible()).toBeFalse();
+    });
+
+    it('allows advanced actions to be expanded', () => {
+      component.isAdvancedVisible.set(true);
+      fixture.detectChanges();
+
+      expect(component.isAdvancedVisible()).toBeTrue();
+    });
+  });
 });

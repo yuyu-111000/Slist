@@ -37,6 +37,7 @@ import { GlobalConfigService } from '../../features/config/global-config.service
 import { AppFeaturesConfig } from '../../features/config/global-config.model';
 import { SnackService } from '../../core/snack/snack.service';
 import { IS_IOS_NATIVE } from '../../util/is-native-platform';
+import { PRIMARY_NAV_ENTRIES } from '../nav.config';
 
 @Injectable({
   providedIn: 'root',
@@ -139,15 +140,6 @@ export class MagicNavConfigService {
       // Primary Navigation (Today/Plan/Projects/Review)
       ...this._buildPrimaryNavItems(),
 
-      // Legacy Routes (hidden by default, accessible via old URLs)
-      ...this._buildLegacyRouteItems(),
-
-      // Main Routes (Boards/Habits - kept as secondary)
-      ...this._buildMainRoutesItems(),
-
-      // Plugin entries
-      ...this._buildPluginItems(),
-
       // Separator
       { type: 'separator', id: 'sep-2' },
 
@@ -222,119 +214,7 @@ export class MagicNavConfigService {
       // Separator
       { type: 'separator', id: 'sep-3', mtAuto: true },
 
-      // App Section
-      ...(this.isSearchEnabled()
-        ? [
-            {
-              type: 'route',
-              id: 'search',
-              label: T.MH.SEARCH,
-              icon: 'search',
-              route: '/search',
-              featureConfigKey: 'isSearchEnabled',
-            } as NavItem,
-          ]
-        : []),
-      {
-        type: 'route',
-        id: 'scheduled-list',
-        label: T.MH.ALL_PLANNED_LIST,
-        icon: 'list',
-        route: '/scheduled-list',
-      },
-
-      // Help Menu (rendered as mat-menu)
-      // Not allowed to display donation stuff on iOS per App Store guidelines
-      ...(this.isDonatePageEnabled() && !IS_IOS_NATIVE
-        ? [
-            {
-              type: 'route',
-              id: 'donate',
-              label: T.MH.DONATE,
-              icon: 'favorite',
-              route: '/donate',
-              featureConfigKey: 'isDonatePageEnabled',
-            } as NavItem,
-          ]
-        : []),
-      {
-        type: 'menu',
-        id: 'help',
-        label: T.MH.HELP,
-        icon: 'help_center',
-        children: [
-          {
-            type: 'href',
-            id: 'help-online',
-            label: T.MH.HM.GET_HELP_ONLINE,
-            icon: 'help_center',
-            href: 'https://github.com/yuyu-111000/Slist/blob/master/README.md#question-how-to-use-it',
-          },
-          {
-            type: 'action',
-            id: 'help-report',
-            label: T.MH.HM.REPORT_A_PROBLEM,
-            icon: 'bug_report',
-            action: () => this._openBugReport(),
-          },
-          // Not allowed to display donation stuff on iOS per App Store guidelines
-          ...(!IS_IOS_NATIVE
-            ? [
-                {
-                  type: 'href' as const,
-                  id: 'help-contribute',
-                  label: T.MH.HM.CONTRIBUTE,
-                  icon: 'volunteer_activism',
-                  href: 'https://github.com/yuyu-111000/Slist/blob/master/CONTRIBUTING.md',
-                },
-              ]
-            : []),
-          {
-            type: 'href',
-            id: 'help-community',
-            label: 'Slist Community',
-            icon: 'forum',
-            href: 'https://github.com/yuyu-111000/Slist/discussions',
-          },
-          {
-            type: 'action',
-            id: 'tour-welcome',
-            label: T.MH.HM.START_WELCOME,
-            icon: 'directions',
-            action: () => this._startTour(TourId.Welcome),
-          },
-          {
-            type: 'action',
-            id: 'tour-keyboard',
-            label: T.MH.HM.KEYBOARD,
-            icon: 'directions',
-            action: () => this._startTour(TourId.KeyboardNav),
-          },
-          {
-            type: 'action',
-            id: 'tour-sync',
-            label: T.MH.HM.SYNC,
-            icon: 'directions',
-            action: () => this._startTour(TourId.Sync),
-          },
-          {
-            type: 'action',
-            id: 'tour-calendars',
-            label: T.MH.HM.CALENDARS,
-            icon: 'directions',
-            action: () => this._startTour(TourId.IssueProviders),
-          },
-        ],
-      },
-
-      {
-        type: 'route',
-        id: 'settings',
-        label: T.MH.SETTINGS,
-        icon: 'settings',
-        route: '/config',
-        tourClass: 'tour-settingsMenuBtn',
-      },
+      this._buildMoreMenu(),
     ],
     fullModeByDefault: true,
     showLabels: true,
@@ -350,14 +230,18 @@ export class MagicNavConfigService {
   // Simple action handler
   onNavItemClick(item: NavItem): void {
     switch (item.type) {
+      case 'route':
+        void this._router.navigateByUrl(item.route);
+        break;
       case 'href':
         window.open(item.href, '_blank');
         break;
       case 'action':
+      case 'plugin':
         item.action?.();
         break;
       default:
-        // Routes and groups handled elsewhere
+        // Work contexts, trees and groups are handled by their own components.
         break;
     }
   }
@@ -398,56 +282,30 @@ export class MagicNavConfigService {
   }
 
   private _buildPrimaryNavItems(): NavItem[] {
-    const items: NavItem[] = [];
-
-    // Today - always shown as work context, but we add it here for consistency
-    // Note: Today is already shown as main work context item
-
-    // Plan - replaces Planner/Schedule/All Planned
-    items.push({
-      type: 'route',
-      id: 'plan',
-      label: T.MH.PLAN,
-      icon: 'edit_calendar',
-      route: '/plan',
-    });
-
-    // Projects - always shown
-    items.push({
-      type: 'route',
-      id: 'projects-nav',
-      label: T.MH.PROJECTS,
-      icon: 'folder',
-      route: '/projects',
-    });
-
-    // Review - replaces Worklog/History/Summary/Metrics
-    items.push({
-      type: 'route',
-      id: 'review',
-      label: T.MH.REVIEW,
-      icon: 'analytics',
-      route: '/review',
-    });
-
-    return items;
+    return PRIMARY_NAV_ENTRIES.filter((entry) => entry.id !== 'today').map((entry) => ({
+      type: 'route' as const,
+      id: entry.id === 'projects' ? 'projects-nav' : entry.id,
+      label: entry.label,
+      icon: entry.icon,
+      route: entry.route,
+    }));
   }
 
-  private _buildLegacyRouteItems(): NavItem[] {
-    const items: NavItem[] = [];
+  private _buildMoreMenu(): NavItem {
+    const children: NavItem[] = [];
 
-    // These routes are kept for backward compatibility
-    // They redirect to the new primary nav entries
-    // Hidden by default but accessible via old URLs
-
-    return items;
-  }
-
-  private _buildMainRoutesItems(): NavItem[] {
-    const items: NavItem[] = [];
+    if (this.isSearchEnabled()) {
+      children.push({
+        type: 'route',
+        id: 'search',
+        label: T.MH.SEARCH,
+        icon: 'search',
+        route: '/search',
+      });
+    }
 
     if (this.isPlannerEnabled()) {
-      items.push({
+      children.push({
         type: 'route',
         id: 'planner',
         label: T.MH.PLANNER,
@@ -458,7 +316,7 @@ export class MagicNavConfigService {
     }
 
     if (this.isSchedulerEnabled()) {
-      items.push({
+      children.push({
         type: 'route',
         id: 'schedule',
         label: T.MH.SCHEDULE,
@@ -469,7 +327,7 @@ export class MagicNavConfigService {
     }
 
     if (this.isBoardsEnabled()) {
-      items.push({
+      children.push({
         type: 'route',
         id: 'boards',
         label: T.MH.BOARDS,
@@ -480,7 +338,7 @@ export class MagicNavConfigService {
     }
 
     if (this.isHabitsEnabled()) {
-      items.push({
+      children.push({
         type: 'route',
         id: 'habits',
         label: T.MH.HABITS,
@@ -491,7 +349,62 @@ export class MagicNavConfigService {
       });
     }
 
-    return items;
+    children.push(
+      {
+        type: 'route',
+        id: 'scheduled-list',
+        label: T.MH.ALL_PLANNED_LIST,
+        icon: 'list',
+        route: '/scheduled-list',
+      },
+      ...this._buildPluginItems(),
+      {
+        type: 'route',
+        id: 'settings',
+        label: T.MH.SETTINGS,
+        icon: 'settings',
+        route: '/config',
+      },
+      {
+        type: 'action',
+        id: 'tour-welcome',
+        label: T.MH.HM.START_WELCOME,
+        icon: 'directions',
+        action: () => this._startTour(TourId.Welcome),
+      },
+      {
+        type: 'href',
+        id: 'help-online',
+        label: T.MH.HELP,
+        icon: 'help_center',
+        href: 'https://github.com/yuyu-111000/Slist/blob/master/README.md#question-how-to-use-it',
+      },
+      {
+        type: 'action',
+        id: 'help-report',
+        label: T.MH.HM.REPORT_A_PROBLEM,
+        icon: 'bug_report',
+        action: () => this._openBugReport(),
+      },
+    );
+
+    if (this.isDonatePageEnabled() && !IS_IOS_NATIVE) {
+      children.push({
+        type: 'route',
+        id: 'donate',
+        label: T.MH.DONATE,
+        icon: 'favorite',
+        route: '/donate',
+      });
+    }
+
+    return {
+      type: 'menu',
+      id: 'more',
+      label: T.MH.MORE,
+      icon: 'more_horiz',
+      children,
+    };
   }
 
   private _buildPluginItems(): NavItem[] {

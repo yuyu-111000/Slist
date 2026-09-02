@@ -17,9 +17,9 @@ import {
   selectActivePluginId,
   selectIsShowPluginPanel,
 } from '../layout/store/layout.reducer';
-import { TODAY_TAG } from '../../features/tag/tag.const';
 import { T } from '../../t.const';
 import { WorkContextService } from '../../features/work-context/work-context.service';
+import { PRIMARY_NAV_ENTRIES } from '../nav.config';
 
 @Component({
   selector: 'mobile-bottom-nav',
@@ -45,10 +45,7 @@ export class MobileBottomNavComponent {
   private readonly _workContextService = inject(WorkContextService);
 
   readonly T = T;
-  readonly TODAY_TAG = TODAY_TAG;
-  readonly todayTagId = TODAY_TAG.id;
-  readonly todayRoute = `/tag/${TODAY_TAG.id}/tasks`;
-
+  readonly navEntries = PRIMARY_NAV_ENTRIES;
   // Services for template access
   readonly layoutService = this._layoutService;
 

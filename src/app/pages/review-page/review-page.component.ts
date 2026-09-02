@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTabsModule } from '@angular/material/tabs';
+import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { T } from '../../t.const';
 import { WorklogComponent } from '../../features/worklog/worklog.component';
@@ -14,6 +15,7 @@ import { MetricPageComponent } from '../metric-page/metric-page.component';
   imports: [
     CommonModule,
     MatTabsModule,
+    MatIconModule,
     TranslateModule,
     WorklogComponent,
     QuickHistoryComponent,
@@ -22,42 +24,48 @@ import { MetricPageComponent } from '../metric-page/metric-page.component';
   ],
   template: `
     <div class="review-page">
-      <mat-tab-group animationDuration="0ms" mat-stretch-tabs>
+      <mat-tab-group
+        animationDuration="0ms"
+        mat-stretch-tabs
+      >
         <mat-tab>
           <ng-template mat-tab-label>
             <mat-icon>work</mat-icon>
-            {{ T.SCHEDULE.WORKLOG | translate }}
+            {{ T.MH.WORKLOG | translate }}
           </ng-template>
-          <div class="tab-content">
-            <worklog />
-          </div>
+          <ng-template matTabContent>
+            <div class="tab-content"><worklog /></div>
+          </ng-template>
         </mat-tab>
 
         <mat-tab>
           <ng-template mat-tab-label>
             <mat-icon>history</mat-icon>
+            {{ T.MH.QUICK_HISTORY | translate }}
           </ng-template>
-          <div class="tab-content">
-            <quick-history />
-          </div>
+          <ng-template matTabContent>
+            <div class="tab-content"><quick-history /></div>
+          </ng-template>
         </mat-tab>
 
         <mat-tab>
           <ng-template mat-tab-label>
             <mat-icon>summarize</mat-icon>
+            {{ T.MH.DAILY_SUMMARY | translate }}
           </ng-template>
-          <div class="tab-content">
-            <daily-summary />
-          </div>
+          <ng-template matTabContent>
+            <div class="tab-content"><daily-summary /></div>
+          </ng-template>
         </mat-tab>
 
         <mat-tab>
           <ng-template mat-tab-label>
             <mat-icon>analytics</mat-icon>
+            {{ T.MH.METRICS | translate }}
           </ng-template>
-          <div class="tab-content">
-            <metric-page />
-          </div>
+          <ng-template matTabContent>
+            <div class="tab-content"><metric-page /></div>
+          </ng-template>
         </mat-tab>
       </mat-tab-group>
     </div>

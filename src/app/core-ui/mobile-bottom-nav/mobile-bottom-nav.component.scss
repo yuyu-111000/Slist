@@ -34,7 +34,7 @@
     align-items: center;
     justify-content: center;
     height: var(--bottom-nav-height);
-    min-width: 64px;
+    min-width: 48px;
     border-radius: 16px;
     transition: all 0.2s ease;
 
@@ -72,8 +72,8 @@
   .add-task-button {
     width: 56px;
     height: 56px;
-    margin-left: 8px;
-    margin-right: 8px;
+    margin-left: 4px;
+    margin-right: 4px;
     margin-bottom: 24px;
     box-shadow: var(--mat-fab-container-elevation-shadow);
     transition: all 0.2s ease;

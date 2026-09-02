@@ -3,7 +3,8 @@
   <button
     mat-button
     class="nav-button"
-    [routerLink]="todayRoute"
+    [routerLink]="navEntries[0].route"
+    [attr.aria-label]="navEntries[0].label | translate"
     routerLinkActive="active"
     [routerLinkActiveOptions]="{ exact: false }"
   >
@@ -14,7 +15,8 @@
   <button
     mat-button
     class="nav-button"
-    routerLink="/plan"
+    [routerLink]="navEntries[1].route"
+    [attr.aria-label]="navEntries[1].label | translate"
     routerLinkActive="active"
   >
     <mat-icon>edit_calendar</mat-icon>
@@ -35,7 +37,8 @@
   <button
     mat-button
     class="nav-button"
-    routerLink="/projects"
+    [routerLink]="navEntries[2].route"
+    [attr.aria-label]="navEntries[2].label | translate"
     routerLinkActive="active"
   >
     <mat-icon>folder</mat-icon>
@@ -45,10 +48,21 @@
   <button
     mat-button
     class="nav-button"
-    routerLink="/review"
+    [routerLink]="navEntries[3].route"
+    [attr.aria-label]="navEntries[3].label | translate"
     routerLinkActive="active"
   >
     <mat-icon>analytics</mat-icon>
+  </button>
+
+  <!-- More: panels and full navigation -->
+  <button
+    mat-button
+    class="nav-button"
+    [matMenuTriggerFor]="panelsMenu"
+    [attr.aria-label]="T.MH.MORE | translate"
+  >
+    <mat-icon>more_horiz</mat-icon>
   </button>
 </nav>
 
@@ -56,6 +70,14 @@
   #panelsMenu="matMenu"
   class="mobile-bottom-nav-panels-menu"
 >
+  <button
+    mat-menu-item
+    (click)="toggleMobileNav()"
+  >
+    <mat-icon>menu</mat-icon>
+    <span>{{ T.MH.MORE | translate }}</span>
+  </button>
+
   @for (button of sidePanelButtons(); track button.pluginId) {
     <button
       mat-menu-item

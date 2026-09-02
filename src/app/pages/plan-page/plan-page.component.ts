@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTabsModule } from '@angular/material/tabs';
+import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { T } from '../../t.const';
 import { PlannerComponent } from '../../features/planner/planner.component';
@@ -13,6 +14,7 @@ import { ScheduledListPageComponent } from '../scheduled-list-page/scheduled-lis
   imports: [
     CommonModule,
     MatTabsModule,
+    MatIconModule,
     TranslateModule,
     PlannerComponent,
     ScheduleComponent,
@@ -20,34 +22,38 @@ import { ScheduledListPageComponent } from '../scheduled-list-page/scheduled-lis
   ],
   template: `
     <div class="plan-page">
-      <mat-tab-group animationDuration="0ms" mat-stretch-tabs>
+      <mat-tab-group
+        animationDuration="0ms"
+        mat-stretch-tabs
+      >
         <mat-tab>
           <ng-template mat-tab-label>
             <mat-icon>view_day</mat-icon>
             {{ T.MH.PLAN | translate }}
           </ng-template>
-          <div class="tab-content">
-            <planner />
-          </div>
+          <ng-template matTabContent>
+            <div class="tab-content"><planner /></div>
+          </ng-template>
         </mat-tab>
 
         <mat-tab>
           <ng-template mat-tab-label>
             <mat-icon>view_week</mat-icon>
-            {{ T.MH.REVIEW | translate }}
+            {{ T.MH.SCHEDULE | translate }}
           </ng-template>
-          <div class="tab-content">
-            <schedule />
-          </div>
+          <ng-template matTabContent>
+            <div class="tab-content"><schedule /></div>
+          </ng-template>
         </mat-tab>
 
         <mat-tab>
           <ng-template mat-tab-label>
             <mat-icon>view_list</mat-icon>
+            {{ T.MH.ALL_PLANNED_LIST | translate }}
           </ng-template>
-          <div class="tab-content">
-            <scheduled-list-page />
-          </div>
+          <ng-template matTabContent>
+            <div class="tab-content"><scheduled-list-page /></div>
+          </ng-template>
         </mat-tab>
       </mat-tab-group>
     </div>

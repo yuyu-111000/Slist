@@ -123,8 +123,8 @@ export class MainHeaderComponent implements OnDestroy {
 
   private _isScheduleSection$ = this._router.events.pipe(
     filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-    map((event) => !!event.urlAfterRedirects.match(/(schedule)$/)),
-    startWith(!!this._router.url.match(/(schedule)$/)),
+    map((event) => !!event.urlAfterRedirects.match(/\/(schedule|plan)(?:[/?]|$)/)),
+    startWith(!!this._router.url.match(/\/(schedule|plan)(?:[/?]|$)/)),
   );
   isScheduleSection = toSignal(this._isScheduleSection$, { initialValue: false });
 

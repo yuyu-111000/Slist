@@ -50,7 +50,22 @@
     }
   }
 
-  @if (!isHideTagBtn() && allTags().length) {
+  <button
+    mat-button
+    type="button"
+    class="action-btn advanced-toggle-btn"
+    [class.has-value]="isAdvancedVisible()"
+    (click)="isAdvancedVisible.set(!isAdvancedVisible())"
+  >
+    <mat-icon>{{ isAdvancedVisible() ? 'expand_less' : 'more_horiz' }}</mat-icon>
+    <span>{{ T.MH.MORE | translate }}</span>
+  </button>
+
+  @if (
+    (isAdvancedVisible() || hasTagsSelected() || hasNewTags()) &&
+    !isHideTagBtn() &&
+    allTags().length
+  ) {
     <button
       #tagsMenuTrigger
       mat-button
@@ -104,31 +119,33 @@
     }
   }
 
-  <button
-    #estimateMenuTrigger
-    mat-button
-    class="action-btn estimate-btn"
-    [matMenuTriggerFor]="estimateMenu"
-    [class.has-value]="state().estimate"
-    [class.menu-open]="isEstimateMenuOpen()"
-    (click)="onEstimateMenuClick()"
-  >
-    <mat-icon>timer</mat-icon>
-    <span>{{
-      estimateDisplay() || (T.F.TASK.ADD_TASK_BAR.ESTIMATE_BUTTON | translate)
-    }}</span>
-  </button>
-
-  @if (state().estimate) {
+  @if (isAdvancedVisible() || state().estimate) {
     <button
+      #estimateMenuTrigger
       mat-button
-      class="clear-btn"
-      (click)="clearEstimateWithSyntax(); $event.stopPropagation()"
-      [matTooltip]="T.F.TASK.ADD_TASK_BAR.TOOLTIP_CLEAR_ESTIMATE | translate"
-      matTooltipPosition="above"
+      class="action-btn estimate-btn"
+      [matMenuTriggerFor]="estimateMenu"
+      [class.has-value]="state().estimate"
+      [class.menu-open]="isEstimateMenuOpen()"
+      (click)="onEstimateMenuClick()"
     >
-      <mat-icon>close</mat-icon>
+      <mat-icon>timer</mat-icon>
+      <span>{{
+        estimateDisplay() || (T.F.TASK.ADD_TASK_BAR.ESTIMATE_BUTTON | translate)
+      }}</span>
     </button>
+
+    @if (state().estimate) {
+      <button
+        mat-button
+        class="clear-btn"
+        (click)="clearEstimateWithSyntax(); $event.stopPropagation()"
+        [matTooltip]="T.F.TASK.ADD_TASK_BAR.TOOLTIP_CLEAR_ESTIMATE | translate"
+        matTooltipPosition="above"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    }
   }
 </div>
 
