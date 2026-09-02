@@ -1,19 +1,7 @@
-name: 'E2E Tests (Scheduled)'
+name: 'E2E Tests (Manual)'
 
 on:
-  schedule:
-    - cron: '0 2 * * *' # 2 AM UTC daily
-
   workflow_dispatch:
-
-  push:
-    branches: [master, release/*]
-    paths:
-      - 'src/app/imex/sync/**'
-      - 'src/app/op-log/**'
-      - 'e2e/tests/**'
-      - 'docker-compose.yaml'
-      - 'docker-compose.supersync.yaml'
 
 permissions:
   contents: read
