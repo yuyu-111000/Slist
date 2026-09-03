@@ -1,12 +1,18 @@
 # Slist
 
 <p align="center">
-  <img src="./build/icon.png" width="112" alt="Slist 图标">
+  <img src="./build/icon.png" width="112" alt="Slist icon">
 </p>
 
 <p align="center">
-  <strong>把今天要做的事，真正做完。</strong><br>
-  一款本地优先、离线可用的任务管理与时间追踪应用。
+  <strong>Turn today's intentions into finished work.</strong><br>
+  A local-first, offline-capable task manager and time tracker.
+</p>
+
+<p align="center">
+  <a href="./README.zh-CN.md">简体中文</a>
+  ·
+  <a href="./COMMERCIAL_USE.md">Commercial use</a>
 </p>
 
 <p align="center">
@@ -18,31 +24,31 @@
 
 ---
 
-Slist 不想成为又一个需要花时间维护的“效率系统”。
+Slist is not another productivity system that takes more time to maintain than it saves.
 
-它把复杂能力收进四个清晰入口：**Today、Plan、Projects、Review**。你可以快速记下一件事、安排时间、开始专注，完成后回顾；需要标签、看板、习惯、插件或同步时，它们仍然在，但不会挡住日常工作。
+It brings a powerful task-management toolkit into four clear destinations: **Today, Plan, Projects, and Review**. Capture a task, schedule it, focus, finish, and reflect. Tags, boards, habits, plugins, and sync are still available when you need them—without getting in the way of everyday work.
 
-## 四个入口，一条工作流
+## Four destinations, one workflow
 
-| 入口         | 用来做什么                             |
-| ------------ | -------------------------------------- |
-| **Today**    | 聚焦今天，添加、执行并完成任务         |
-| **Plan**     | 在日程、计划列表和未来安排之间切换     |
-| **Projects** | 按项目组织任务，保持长期工作有序       |
-| **Review**   | 查看工作日志、历史记录、每日总结和统计 |
+| Destination  | Purpose                                                     |
+| ------------ | ----------------------------------------------------------- |
+| **Today**    | Focus on what matters now; capture, run, and complete tasks |
+| **Plan**     | Move between daily planning, schedules, and upcoming work   |
+| **Projects** | Organize long-running work into clear, manageable contexts  |
+| **Review**   | Inspect worklogs, history, daily summaries, and metrics     |
 
-## 为什么选择 Slist
+## Why Slist
 
-- **本地优先，离线可用**：核心任务数据与操作不依赖持续联网。
-- **任务与时间在一起**：待办、估时、计时和复盘使用同一套上下文。
-- **简单开始，按需展开**：常用字段优先，高级选项不会消失。
-- **跨平台**：支持 Web、Electron 桌面端和 Capacitor 移动端。
-- **能力完整**：子任务、重复任务、备注、附件、标签、看板、习惯和插件均可按需使用。
-- **可选同步**：在需要多设备协作时，再配置相应同步方式。
+- **Local-first and offline-capable:** core task workflows do not require a permanent internet connection.
+- **Tasks and time in one place:** todos, estimates, tracking, and review share the same context.
+- **Simple by default:** common fields stay visible while advanced options remain one step away.
+- **Cross-platform:** built for the Web, Electron desktops, and Capacitor mobile apps.
+- **Power when you need it:** subtasks, recurring tasks, notes, attachments, tags, boards, habits, and plugins.
+- **Optional sync:** configure multi-device synchronization only when your workflow needs it.
 
-## 快速开始
+## Quick start
 
-需要 Node.js 22 和 npm。
+Slist requires Node.js 22 and npm.
 
 ```bash
 git clone https://github.com/yuyu-111000/Slist.git
@@ -51,15 +57,15 @@ npm install
 npm run startFrontend
 ```
 
-浏览器访问终端显示的本地地址即可。
+Open the local address shown in your terminal.
 
-启动 Electron 桌面端：
+To launch the Electron desktop app:
 
 ```bash
 npm run start
 ```
 
-## 开发与验证
+## Development and verification
 
 ```bash
 npm run lint
@@ -67,18 +73,18 @@ npm run test:fast
 npm run buildFrontend:prodWeb
 ```
 
-常用目录：
+Project layout:
 
 ```text
-src/            Angular 应用源码
-electron/       桌面端进程与系统集成
-android/        Android 工程
-ios/            iOS 工程
-packages/       插件、服务与共享包
-e2e/            Playwright 端到端测试
+src/            Angular application
+electron/       Desktop process and OS integrations
+android/        Android project
+ios/            iOS project
+packages/       Plugins, services, and shared packages
+e2e/            Playwright end-to-end tests
 ```
 
-## 构建
+## Build
 
 ```bash
 # Web
@@ -87,40 +93,40 @@ npm run buildFrontend:prodWeb
 # Windows
 npm run dist:win
 
-# Android Web 资源与原生工程同步
+# Android web assets and native project sync
 npm run buildFrontend:prodWeb
 npm run sync:android
 ```
 
-同步完成后可用 Android Studio 打开 `android/`，或通过对应平台的 Gradle Wrapper 构建 debug 包。正式商店包需要项目发布者的签名密钥。
+After syncing, open `android/` in Android Studio or use the Gradle Wrapper for your platform to build a debug package. Store releases require the project publisher's signing key.
 
-## 参与贡献
+## Contributing
 
-欢迎提交 Issue、改进文档、补充测试或发起 Pull Request。开始修改前，请先运行现有测试，并尽量保持改动小而清晰。
+Issues, documentation improvements, tests, and focused pull requests are welcome. Please run the existing checks before submitting changes and keep each contribution small and easy to review.
 
-- [提交问题](https://github.com/yuyu-111000/Slist/issues)
-- [查看路线与计划](./.workflow/active/WFS-slist-simplification/IMPL_PLAN.md)
-- [品牌与兼容性说明](./docs/BRANDING.md)
+- [Report an issue](https://github.com/yuyu-111000/Slist/issues)
+- [Read the simplification roadmap](./.workflow/active/WFS-slist-simplification/IMPL_PLAN.md)
+- [Read the branding and compatibility notes](./docs/BRANDING.md)
 
-## 许可与商业合作
+## License and commercial cooperation
 
-Slist 当前包含继承自上游、按 **MIT License** 提供的代码。MIT 允许个人和企业使用、修改、分发及销售代码，但必须保留相应版权与许可声明。完整条款见 [LICENSE](./LICENSE)。
+Slist contains upstream code distributed under the **MIT License**. MIT permits personal and commercial use, modification, distribution, and sale, provided that the required copyright and license notices remain intact. See [LICENSE](./LICENSE) for the complete terms.
 
-为了支持项目持续开发，**Slist 名称、Logo、官方构建包及 Slist 自有品牌材料采用单独的商业使用政策**：
+The **Slist name, logo, official builds, and Slist-owned brand materials are covered by a separate commercial-use policy**:
 
-- 个人使用、学习、研究和非营利社区使用：免费。
-- 以 Slist 品牌收费分发、提供付费托管/SaaS、集成销售或商业服务：需事先签订商业合作协议，并按协议约定进行收入分成。
-- 分成比例、收入口径、结算周期和支持范围会根据合作模式书面约定。
-- 仅使用 MIT 代码且移除 Slist 品牌标识的独立派生项目，仍按 MIT License 执行。
+- Personal, educational, research, and non-profit community use is free.
+- Selling Slist-branded distributions, offering a paid Slist-hosted service or SaaS, bundling official builds into a paid product, or providing commercial services under the Slist brand requires a written commercial agreement with revenue-sharing terms.
+- The revenue share, revenue definition, settlement schedule, and support scope are agreed in writing for each partnership.
+- Independent derivatives that comply with the MIT License and remove Slist branding remain governed by the MIT License.
 
-详情见 [商业使用与品牌政策](./COMMERCIAL_USE.md)。商业合作可通过 [GitHub Issue](https://github.com/yuyu-111000/Slist/issues/new?title=%E5%95%86%E4%B8%9A%E6%8E%88%E6%9D%83%E5%92%A8%E8%AF%A2) 发起咨询。
+Read the [Commercial Use and Brand Policy](./COMMERCIAL_USE.md). To discuss a partnership, [open a commercial licensing inquiry](https://github.com/yuyu-111000/Slist/issues/new?title=Commercial%20licensing%20inquiry).
 
-> “商用必须分成”属于商业授权条件，不是 [OSI 开源定义](https://opensource.org/osd)下的开源许可。Slist 保留 MIT 代码的既有权利，同时通过品牌授权与书面商业协议管理商业合作。
+> A mandatory commercial revenue share is a commercial licensing condition, not an open-source license under the [Open Source Definition](https://opensource.org/osd). Slist preserves the existing MIT rights while managing branded commercial cooperation through separate written agreements.
 
-## 致谢
+## Credits
 
-Slist 基于 Johannes Millan 创建的 Super Productivity 项目发展而来。感谢原作者和所有贡献者长期积累的代码、设计与经验。
+Slist is based on Super Productivity, originally created by Johannes Millan. Thank you to the original author and every contributor whose code, design, and experience made this project possible.
 
 ---
 
-<p align="center">少一点整理，多一点完成。</p>
+<p align="center">Spend less time organizing. Finish more.</p>
