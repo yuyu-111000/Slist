@@ -15,7 +15,7 @@ const path = require('path');
 const ICON_SIZE = 1024;
 
 // Paths
-const SOURCE_PNG = path.join(__dirname, '../build/icons/sq2160x2160.png');
+const SOURCE_PNG = path.join(__dirname, '../Slist.png');
 const OUTPUT_PATH = path.join(
   __dirname,
   '../ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png',
@@ -41,7 +41,7 @@ async function generateIcon() {
       fit: 'cover',
       position: 'center',
     })
-    .flatten({ background: { r: 100, g: 149, b: 237 } }) // Fallback background if source has transparency
+    .flatten({ background: { r: 248, g: 249, b: 246 } }) // Slist's light icon background
     .removeAlpha() // Explicitly remove alpha channel
     .toColorspace('srgb')
     .png()

@@ -19,7 +19,7 @@ const sharp = require('sharp');
 const fs = require('fs');
 const path = require('path');
 
-const SOURCE_PNG = path.join(__dirname, '../build/icons/sq2160x2160.png');
+const SOURCE_PNG = path.join(__dirname, '../Slist.png');
 const OUTPUT_ICNS = path.join(__dirname, '../build/icon.icns');
 
 // ICNS OSType codes for PNG-based entries, mapped by pixel size
